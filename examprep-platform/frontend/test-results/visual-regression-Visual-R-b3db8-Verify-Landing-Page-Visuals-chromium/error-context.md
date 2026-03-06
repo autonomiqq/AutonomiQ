@@ -1,0 +1,75 @@
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - generic [ref=e5]:
+      - generic [ref=e6]:
+        - img [ref=e7]
+        - text: AI-Powered Exam Preparation Platform
+      - heading "Master Your Placements." [level=1] [ref=e9]
+      - paragraph [ref=e10]: Experience realistic mock exams for top IT companies. Adaptive learning, real-time proctoring, and deep analytics.
+      - generic [ref=e11]:
+        - link "Get Started Free" [ref=e12] [cursor=pointer]:
+          - /url: /dashboard
+          - button "Get Started Free" [ref=e13]:
+            - text: Get Started Free
+            - img [ref=e14]
+        - button "Explore Patterns" [ref=e16] [cursor=pointer]
+    - generic [ref=e18]:
+      - generic [ref=e19]:
+        - img [ref=e21]
+        - heading "7 Target Companies" [level=3] [ref=e27]
+        - paragraph [ref=e28]: Specific patterns for TCS, Accenture, Capgemini and more.
+      - generic [ref=e29]:
+        - img [ref=e31]
+        - heading "Proctoring Simulation" [level=3] [ref=e33]
+        - paragraph [ref=e34]: Experience real-world exam constraints and tracking.
+      - generic [ref=e35]:
+        - img [ref=e37]
+        - heading "AI-Powered Analysis" [level=3] [ref=e39]
+        - paragraph [ref=e40]: Detailed weak-area detection and score predictions.
+    - generic [ref=e41]:
+      - generic [ref=e42]:
+        - heading "Choose Your Target" [level=2] [ref=e43]
+        - paragraph [ref=e44]: Select a company to explore patterns and start practicing.
+      - generic [ref=e45]:
+        - generic [ref=e48]:
+          - heading "TCS" [level=3] [ref=e49]
+          - paragraph [ref=e50]: Digital & NQT Preparation
+          - link "Explore Now" [ref=e51] [cursor=pointer]:
+            - /url: /company/tcs
+            - text: Explore Now
+            - img [ref=e52]
+        - generic [ref=e56]:
+          - heading "Accenture" [level=3] [ref=e57]
+          - paragraph [ref=e58]: Cognitive & Technical Prep
+          - link "Explore Now" [ref=e59] [cursor=pointer]:
+            - /url: /company/accenture
+            - text: Explore Now
+            - img [ref=e60]
+        - generic [ref=e64]:
+          - heading "Capgemini" [level=3] [ref=e65]
+          - paragraph [ref=e66]: Pseudocode & Game-based
+          - link "Explore Now" [ref=e67] [cursor=pointer]:
+            - /url: /company/capgemini
+            - text: Explore Now
+            - img [ref=e68]
+        - generic [ref=e72]:
+          - heading "Infosys" [level=3] [ref=e73]
+          - paragraph [ref=e74]: System Engineer Prep
+          - link "Explore Now" [ref=e75] [cursor=pointer]:
+            - /url: /company/infosys
+            - text: Explore Now
+            - img [ref=e76]
+        - generic [ref=e80]:
+          - heading "Wipro" [level=3] [ref=e81]
+          - paragraph [ref=e82]: Elite & Turbo NLTH
+          - link "Explore Now" [ref=e83] [cursor=pointer]:
+            - /url: /company/wipro
+            - text: Explore Now
+            - img [ref=e84]
+    - contentinfo [ref=e86]:
+      - paragraph [ref=e87]: © 2026 EduTech Placement Platform. Powered by AI Engine v2.0
+  - alert [ref=e88]
+```

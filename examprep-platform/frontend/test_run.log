@@ -1,0 +1,29 @@
+
+Running 1 test using 1 worker
+
+[1A[2K[1/1] [chromium] ΓÇ║ tests\e2e\test_tcs_full_journey.spec.ts:4:5 ΓÇ║ TCS Full Journey ΓÇ║ Student registers and takes TCS mock exam
+[1A[2K  1) [chromium] ΓÇ║ tests\e2e\test_tcs_full_journey.spec.ts:4:5 ΓÇ║ TCS Full Journey ΓÇ║ Student registers and takes TCS mock exam 
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3001/
+    Call log:
+    [2m  - navigating to "http://localhost:3001/", waiting until "load"[22m
+
+
+      4 |     test('Student registers and takes TCS mock exam', async ({ page }) => {
+      5 |         // 1. Land on homepage
+    > 6 |         await page.goto('/');
+        |                    ^
+      7 |         await expect(page.locator('h1')).toContainText('Master Your Placements.');
+      8 |
+      9 |         // 2. Click "Get Started Free" to go to dashboard
+        at C:\Users\maroj\OneDrive\Desktop\My project\Edutech\examprep-platform\frontend\tests\e2e\test_tcs_full_journey.spec.ts:6:20
+
+    attachment #1: screenshot (image/png) ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+    test-results\test_tcs_full_journey-TCS--d351e-ers-and-takes-TCS-mock-exam-chromium\test-failed-1.png
+    ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+
+
+[1A[2K  1 failed
+    [chromium] ΓÇ║ tests\e2e\test_tcs_full_journey.spec.ts:4:5 ΓÇ║ TCS Full Journey ΓÇ║ Student registers and takes TCS mock exam 
+
+[36m  Serving HTML report at http://localhost:9323. Press Ctrl+C to quit.[39m

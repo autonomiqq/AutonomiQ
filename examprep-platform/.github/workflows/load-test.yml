@@ -1,0 +1,57 @@
+name: Locust Load Test (100 CCU)
+
+on:
+  schedule:
+    - cron: '0 2 * * 1' # Weekly at 2 AM Monday
+  workflow_dispatch: # Manual trigger
+
+jobs:
+  load-test:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Start Backend Services
+        run: |
+          docker-compose -f docker-compose.prod.yml up -d ai-engine db redis
+          sleep 15 # Wait for services to stabilize
+          
+      - name: Run Locust Load Test
+        run: |
+          pip install locust
+          locust -f tests/load/locustfile.py --headless --host=http://localhost:8000 --csv=locust_results --run-time=5m -u 100 -r 5
+        
+      - name: Parse Results & Check SLAs
+        id: parse_results
+        continue-on-error: true
+        run: |
+          python scripts/parse_locust_results.py locust_results_stats.csv
+
+      - name: Create GitHub Issue on SLA Miss
+        if: steps.parse_results.outcome == 'failure'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title: '🚨 CRITICAL: Load Test SLA Degradation',
+              body: 'The Monday automated **100 CCU / 5 min** load test failed to meet latency service level targets. Please review the attached Locust CSV artifacts immediately to diagnose the bottleneck.'
+            })
+            core.setFailed('SLA Targets Missed.')
+
+      - name: Upload Locust Stats
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: locust-results
+          path: |
+            locust_results_stats.csv
+            locust_results_failures.csv
+            locust_results_exceptions.csv
+          
+      - name: Stop Services
+        if: always()
+        run: docker-compose -f docker-compose.prod.yml down

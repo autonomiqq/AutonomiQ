@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  locust-master:
+    image: locustio/locust
+    ports:
+      - "8089:8089"
+    volumes:
+      - ./tests/load:/mnt/locust
+    command: -f /mnt/locust/locustfile.py --master -H http://ai-engine:8000
+    networks:
+      - backend_net
+
+  locust-worker:
+    image: locustio/locust
+    volumes:
+      - ./tests/load:/mnt/locust
+    command: -f /mnt/locust/locustfile.py --worker --master-host locust-master
+    deploy:
+      replicas: 4
+    networks:
+      - backend_net
+
+networks:
+  backend_net:
+    # Assuming external network bridging or adjust according to actual network name
+    external: true

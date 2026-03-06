@@ -1,0 +1,88 @@
+x-logging: &default-logging
+  driver: "json-file"
+  options:
+    max-size: "100m"
+    max-file: "3"
+
+services:
+  # Internal Redis for session/caching
+  redis:
+    image: redis:alpine
+    networks:
+      - internal-net
+
+  # Next.js Frontend (Serving Standalone)
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    environment:
+      - NEXT_PUBLIC_SUPABASE_URL=${NEXT_PUBLIC_SUPABASE_URL}
+      - NEXT_PUBLIC_SUPABASE_ANON_KEY=${NEXT_PUBLIC_SUPABASE_ANON_KEY}
+    networks:
+      - internal-net
+    restart: always
+    logging: *default-logging
+
+  # FastAPI AI Engine
+  ai-engine:
+    build:
+      context: ./ai-engine
+      dockerfile: Dockerfile
+    environment:
+      - SUPABASE_URL=${SUPABASE_URL}
+      - SUPABASE_SERVICE_ROLE_KEY=${SUPABASE_SERVICE_ROLE_KEY}
+      - OLLAMA_URL=http://ollama:11434
+    networks:
+      - internal-net
+    depends_on:
+      - ollama
+      - redis
+    restart: always
+    logging: *default-logging
+
+  # Exam Engine
+  exam-engine:
+    build:
+      context: ./exam-engine
+      dockerfile: Dockerfile
+    environment:
+      - SUPABASE_URL=${SUPABASE_URL}
+      - SUPABASE_SERVICE_ROLE_KEY=${SUPABASE_SERVICE_ROLE_KEY}
+    networks:
+      - internal-net
+    restart: always
+    logging: *default-logging
+
+  # Ollama AI Provider
+  ollama:
+    image: ollama/ollama:latest
+    volumes:
+      - ollama_models:/root/.ollama
+    # Note: GPU support should be added per server capability (nvidia-docker)
+    networks:
+      - internal-net
+    restart: always
+
+  # Public Facing Nginx Proxy
+  nginx:
+    image: nginx:alpine
+    volumes:
+      - ./nginx/nginx.prod.conf:/etc/nginx/nginx.conf:ro
+    ports:
+      - "80:80"
+      - "443:443"
+    depends_on:
+      - frontend
+      - ai-engine
+      - exam-engine
+    networks:
+      - internal-net
+    restart: always
+
+networks:
+  internal-net:
+    driver: bridge
+
+volumes:
+  ollama_models:
